@@ -29,3 +29,6 @@ submission/assets/dashboard_hospital.png
 *.log
 # screenshots pasted while working
 Pasted image*.png
+# the submitted slides are sent on the Buildathon site, not kept here
+submission/*.pptx
+submission/*.pdf
