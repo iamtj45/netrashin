@@ -27,3 +27,5 @@ submission/assets/nitgoa_logo.png
 submission/assets/dashboard_hospital.png
 # run logs show local folder paths
 *.log
+# screenshots pasted while working
+Pasted image*.png

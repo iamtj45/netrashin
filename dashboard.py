@@ -39,12 +39,16 @@ if not runtime.exists():  # started as "python dashboard.py": hand over to Strea
     # (approve, undo, real blocking) must not be open to the whole network.
     local = [] if any(a.startswith("--server.address") for a in sys.argv[1:]) \
         else ["--server.address", "127.0.0.1"]
+    os.environ["DASHBOARD_LIVE"] = "1"   # live watching only when started on this machine
     os.execv(sys.executable, [sys.executable, "-m", "streamlit", "run", __file__,
                               "--server.headless", "true", *local, *sys.argv[1:]])
 
 ALERTS, UPLOADS, REPORTS = ROOT / "alerts", ROOT / "uploads", ROOT / "reports"
 STATE = ROOT / "state" / "blocked.json"
-CAN_CAPTURE = bool(shutil.which("dumpcap")) and not os.getenv("DASHBOARD_UPLOAD_ONLY")
+# Live watching and real blocking appear only when started with "python dashboard.py" on the
+# guard's own machine. A hosted copy (e.g. Streamlit Cloud runs "streamlit run") never shows them.
+CAN_CAPTURE = (bool(shutil.which("dumpcap")) and os.getenv("DASHBOARD_LIVE") == "1"
+               and not os.getenv("DASHBOARD_UPLOAD_ONLY"))
 SECTORS = {"hospital": "Hospital", "bank": "Bank", "government": "Government office"}
 PLAIN = {"Brute force": "Password guessing", "DoS": "Flooding to knock a system offline",
          "DDoS": "Flooding from many machines at once", "Web attack": "Attack on a website",
