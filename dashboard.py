@@ -43,6 +43,10 @@ if not runtime.exists():  # started as "python dashboard.py": hand over to Strea
     os.execv(sys.executable, [sys.executable, "-m", "streamlit", "run", __file__,
                               "--server.headless", "true", *local, *sys.argv[1:]])
 
+# Indian time everywhere (the CERT-In 6-hour clock), also on a cloud server that runs on UTC.
+os.environ.setdefault("TZ", "Asia/Kolkata")
+time.tzset()
+
 ALERTS, UPLOADS, REPORTS = ROOT / "alerts", ROOT / "uploads", ROOT / "reports"
 STATE = ROOT / "state" / "blocked.json"
 # Live watching and real blocking appear only when started with "python dashboard.py" on the
@@ -727,7 +731,13 @@ def attack_now_view(run: dict | None, sector: str) -> None:
         return
     path = Path(run["pcap"])
     line = fresh_line(str(path))
-    found_all = incidents(load(check_capture(path, sector)))
+    rows = load(check_capture(path, sector))
+    found_all = incidents(rows)
+    for i in found_all:   # a long attack raises the alarm again: show the first action taken
+        mine = rows[(rows.attack_type == i["attack"]) & (rows.action != "")]
+        if not mine.empty:
+            first_row = mine.sort_values("time").iloc[0]
+            i["action"], i["status"] = first_row.action, first_row.action_status
     for i, t in zip(found_all, replay.reveal_times(found_all, line)):
         i["reveal"] = t
     first = {}                                   # one card per attack (a flood raises many alerts)
