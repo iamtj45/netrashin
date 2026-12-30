@@ -9,7 +9,7 @@ each secure connection uses a quantum-safe "lock", explains every alert in plain
 staff who are not security experts, takes the safe action for that kind of institution, gives
 a 0-100 risk score, and drafts the CERT-In incident report (due within 6 hours in India).
 
-**Try the dashboard:** open the online demo (link in our submission), choose
+**Try the dashboard:** open the online demo at **https://netrashin.streamlit.app**, choose
 **Live replay** and press **Start**. Recorded test attacks play again (about 75 seconds each) like a
 simple Wireshark, and each alert pops up the moment the guard catches it.
 

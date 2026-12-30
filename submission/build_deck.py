@@ -29,7 +29,8 @@ OUT = ROOT / "submission" / "Goa_Buildathon_27_Stage1.pptx"
 
 TEAM = {"name": "AstraKage",
         "members": "Tejas Bhawre, Tanmay Sahare, Parth Shinde, Harshit Singh Rana",
-        "link": "[online demo link: to be added]"}
+        "link": "https://netrashin.streamlit.app",
+        "code": "https://github.com/iamtj45/netrashin"}
 
 FONT = "Times New Roman"
 NAVY, NAVY2 = RGBColor(0x33, 0x33, 0x99), RGBColor(0x33, 0x33, 0xB2)
@@ -235,7 +236,8 @@ def title_slide(prs):
     for para in (p, p2, pt, p3, p4):
         para.alignment = PP_ALIGN.CENTER
     text(slide, 1.25, 4.15, 7.5, 2.4,
-         [[(f"Team {TEAM['name']} presents NetraShin", True)], TEAM["members"]], size=16, align=PP_ALIGN.CENTER)
+         [[(f"Team {TEAM['name']} presents NetraShin", True)], TEAM["members"], "",
+          f"Live demo: {TEAM['link']}", f"Code: {TEAM['code']}"], size=16, align=PP_ALIGN.CENTER)
     slide.notes_slide.notes_text_frame.text = (
         "One line: NetraShin is a ready-to-install system that watches an institution's network, finds "
         "attacks and weak (not quantum-safe) encryption, explains them in plain words, takes "
@@ -633,6 +635,8 @@ def thanks(prs):
     text(s, 0.5, 2.6, 9.0, 1.0, "THANK YOU !", size=36, bold=True, color=NAVY,
          align=PP_ALIGN.CENTER)
     text(s, 0.5, 3.7, 9.0, 0.6, "Questions are welcome", size=18, color=MUTED,
+         align=PP_ALIGN.CENTER)
+    text(s, 0.5, 5.05, 9.0, 0.5, f"Code: {TEAM['code']}", size=15, color=INK,
          align=PP_ALIGN.CENTER)
     text(s, 0.5, 4.6, 9.0, 0.5, f"Try it online: {TEAM['link']}", size=15, color=INK,
          align=PP_ALIGN.CENTER)
