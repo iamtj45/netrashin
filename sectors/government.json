@@ -1,0 +1,59 @@
+{
+  "name": "Government office",
+  "sensitivity": 0.8,
+  "priority": "Keep public services running and official records correct. Block outside attackers automatically; a person confirms before an office machine is cut off, so evidence is kept.",
+  "tell": "Department IT officer; CISO of the department",
+  "never_block_note": "Addresses or ranges (CIDR) that must never be blocked or isolated, e.g. key servers. Edit for your network. This machine, the gateway and the DNS servers are always protected anyway.",
+  "never_block": [],
+  "max_auto_actions_per_minute": 15,
+  "actions": {
+    "Brute force": {
+      "action": "block",
+      "minutes": 360,
+      "confirm": false,
+      "why": "Password guessing on office systems is blocked for 6 hours."
+    },
+    "Web attack": {
+      "action": "block",
+      "minutes": 360,
+      "confirm": false,
+      "why": "Attacks on the public website are blocked for 6 hours."
+    },
+    "Recon": {
+      "action": "block",
+      "minutes": 30,
+      "confirm": false,
+      "why": "Scanning of office systems is blocked for 30 minutes."
+    },
+    "DoS": {
+      "action": "limit",
+      "minutes": 60,
+      "confirm": false,
+      "why": "Slows the flooder down so public services stay up for citizens."
+    },
+    "DDoS": {
+      "action": "limit",
+      "minutes": 60,
+      "confirm": false,
+      "why": "Slows each flooding machine down so public services stay up for citizens."
+    },
+    "Spoofing": {
+      "action": "block_device",
+      "minutes": 120,
+      "confirm": true,
+      "why": "IT confirms first, so the wrong office device is not cut off."
+    },
+    "Botnet": {
+      "action": "isolate",
+      "minutes": 720,
+      "confirm": true,
+      "why": "IT confirms and keeps the machine as evidence before cutting it off."
+    },
+    "Infiltration": {
+      "action": "isolate",
+      "minutes": 720,
+      "confirm": true,
+      "why": "The machine may hold evidence for CERT-In; IT confirms, then cuts it off from other machines."
+    }
+  }
+}

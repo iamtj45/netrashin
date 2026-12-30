@@ -1,0 +1,59 @@
+{
+  "name": "Hospital",
+  "sensitivity": 0.9,
+  "priority": "Patient care must never stop. Prefer slowing an attacker over cutting anything; a person confirms before any inside device is cut off (it may be a medical device).",
+  "tell": "IT person on duty; biomedical engineering for any medical device",
+  "never_block_note": "Addresses or ranges (CIDR) that must never be blocked or isolated, e.g. key servers. Edit for your network. This machine, the gateway and the DNS servers are always protected anyway.",
+  "never_block": [],
+  "max_auto_actions_per_minute": 10,
+  "actions": {
+    "Brute force": {
+      "action": "block",
+      "minutes": 60,
+      "confirm": false,
+      "why": "Stops the password guessing. Only 1 hour, so a shared ward PC with a mistyped password is not locked out for long."
+    },
+    "Web attack": {
+      "action": "block",
+      "minutes": 120,
+      "confirm": false,
+      "why": "Stops the attacker sending more booby-trapped requests to the hospital website."
+    },
+    "Recon": {
+      "action": "watch",
+      "minutes": 0,
+      "confirm": false,
+      "why": "A scan alone does no harm. Hospital devices also discover each other, so we watch instead of blocking."
+    },
+    "DoS": {
+      "action": "limit",
+      "minutes": 30,
+      "confirm": false,
+      "why": "Slows the flooder down but never cuts the network: patient systems must stay reachable."
+    },
+    "DDoS": {
+      "action": "limit",
+      "minutes": 30,
+      "confirm": false,
+      "why": "Slows each flooding machine down but never cuts the network: patient systems must stay reachable."
+    },
+    "Spoofing": {
+      "action": "block_device",
+      "minutes": 60,
+      "confirm": true,
+      "why": "The device may be a misconfigured medical device; IT confirms before cutting it off."
+    },
+    "Botnet": {
+      "action": "isolate",
+      "minutes": 240,
+      "confirm": true,
+      "why": "The infected device may be an infusion pump or monitor; the biomedical team confirms first."
+    },
+    "Infiltration": {
+      "action": "isolate",
+      "minutes": 240,
+      "confirm": true,
+      "why": "The machine may be in use for patient care; IT confirms, then cuts it off from other machines."
+    }
+  }
+}

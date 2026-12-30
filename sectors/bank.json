@@ -1,0 +1,59 @@
+{
+  "name": "Bank",
+  "sensitivity": 1.0,
+  "priority": "Customer money and data come first. Act at once and automatically; keeping one PC online matters less than stopping theft.",
+  "tell": "Bank IT security team; branch manager",
+  "never_block_note": "Addresses or ranges (CIDR) that must never be blocked or isolated, e.g. key servers. Edit for your network. This machine, the gateway and the DNS servers are always protected anyway.",
+  "never_block": [],
+  "max_auto_actions_per_minute": 20,
+  "actions": {
+    "Brute force": {
+      "action": "block",
+      "minutes": 1440,
+      "confirm": false,
+      "why": "Password guessing on banking systems is blocked for a full day."
+    },
+    "Web attack": {
+      "action": "block",
+      "minutes": 1440,
+      "confirm": false,
+      "why": "Attacks on the banking website are blocked for a full day."
+    },
+    "Recon": {
+      "action": "block",
+      "minutes": 60,
+      "confirm": false,
+      "why": "Scanning is the first step of an attack on money systems, so it is blocked."
+    },
+    "DoS": {
+      "action": "block",
+      "minutes": 60,
+      "confirm": false,
+      "why": "The flooding machine is blocked to keep banking services up."
+    },
+    "DDoS": {
+      "action": "limit",
+      "minutes": 60,
+      "confirm": false,
+      "why": "Too many machines to block one by one; each is slowed down instead."
+    },
+    "Spoofing": {
+      "action": "block_device",
+      "minutes": 240,
+      "confirm": false,
+      "why": "A fake gateway could capture customer transactions; it is cut off at once."
+    },
+    "Botnet": {
+      "action": "isolate",
+      "minutes": 1440,
+      "confirm": false,
+      "why": "An infected machine is cut off from other machines at once to protect customer data."
+    },
+    "Infiltration": {
+      "action": "isolate",
+      "minutes": 1440,
+      "confirm": false,
+      "why": "A machine taken over by an intruder is cut off at once to protect customer money and data."
+    }
+  }
+}

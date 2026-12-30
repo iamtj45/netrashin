@@ -1,0 +1,17 @@
+time,client,server,protocol,packets,attack_type,confidence,found_by,reasons,sector,risk,risk_level,lock,explanation,explained_by,action,action_status,report
+2025-12-18 01:03:20,10.0.0.20:50000,10.0.1.10:3389,TCP,3,Normal,0.0,-,"no data in this flow, not judged",bank,30,low,not checked (not a TLS connection),,,,,
+2025-12-18 01:03:22,10.0.0.20:50001,10.0.1.11:22,TCP,3,Normal,0.0,-,"no data in this flow, not judged",bank,30,low,not checked (not a TLS connection),,,,,
+2025-12-18 01:03:25,10.0.0.20:50002,10.0.1.12:22,TCP,3,Normal,0.0,-,"no data in this flow, not judged",bank,30,low,not checked (not a TLS connection),,,,,
+2025-12-18 01:03:28,10.0.0.20:50003,10.0.1.13:445,TCP,3,Normal,0.0,-,"no data in this flow, not judged",bank,30,low,not checked (not a TLS connection),,,,,
+2025-12-18 01:03:30,10.0.0.20:50004,10.0.1.14:3389,TCP,3,Normal,0.0,-,"no data in this flow, not judged",bank,30,low,not checked (not a TLS connection),,,,,
+2025-12-18 01:03:33,10.0.0.20:50005,10.0.1.15:445,TCP,3,Normal,0.0,-,"no data in this flow, not judged",bank,30,low,not checked (not a TLS connection),,,,,
+2025-12-18 01:03:36,10.0.0.20:50006,10.0.1.16:445,TCP,3,Normal,0.0,-,"no data in this flow, not judged",bank,30,low,not checked (not a TLS connection),,,,,
+2025-12-18 01:03:38,10.0.0.20:50007,10.0.1.17:3389,TCP,3,Normal,0.0,-,"no data in this flow, not judged",bank,30,low,not checked (not a TLS connection),,,,,
+2025-12-18 01:03:41,10.0.0.20:50008,10.0.1.18:3389,TCP,3,Normal,0.0,-,"no data in this flow, not judged",bank,30,low,not checked (not a TLS connection),,,,,
+2025-12-18 01:03:44,10.0.0.20:50009,10.0.1.19:22,TCP,3,Normal,0.0,-,"no data in this flow, not judged",bank,30,low,not checked (not a TLS connection),,,,,
+2025-12-18 01:03:47,10.0.0.20:50010,10.0.1.20:22,TCP,3,Normal,0.0,-,"no data in this flow, not judged",bank,30,low,not checked (not a TLS connection),,,,,
+2025-12-18 01:03:49,10.0.0.20:50011,10.0.1.21:3389,TCP,3,Normal,0.0,-,"no data in this flow, not judged",bank,30,low,not checked (not a TLS connection),,,,,
+2025-12-18 01:03:52,10.0.0.20:50012,10.0.1.22:445,TCP,3,Normal,0.0,-,"no data in this flow, not judged",bank,30,low,not checked (not a TLS connection),,,,,
+2025-12-18 01:03:55,10.0.0.20:50013,10.0.1.23:22,TCP,3,Normal,0.0,-,"no data in this flow, not judged",bank,30,low,not checked (not a TLS connection),,,,,
+2025-12-18 01:03:57,10.0.0.20:50014,10.0.1.24:3389,TCP,3,Normal,0.0,-,"no data in this flow, not judged",bank,30,low,not checked (not a TLS connection),,,,,
+2025-12-18 01:03:44,10.0.0.20,inside network,,,Infiltration,1.0,rule,Possible intruder spreading: 10.0.0.20 tried to log in to 10 inside machines (remote desktop / file sharing / SSH ports) in 60 s. Check 10.0.0.20 for malware,bank,90,critical,not checked (not a TLS connection),"10.0.0.20 attempted to log in to ten inside computers using remote desktop, file sharing and SSH within one minute. This rapid activity suggests an intruder may be trying to spread malware across the network. If successful, it could put customer accounts and money at risk.",llm,isolate 10.0.0.20 for 24 h,dry run,demo/replay/bank/reports/20251218_010344_bank_Infiltration_10.0.0.20.md

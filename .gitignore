@@ -1,0 +1,29 @@
+# secrets
+.env
+phase4.txt
+# real traffic of real people: never publish
+captures/
+flows/
+locks/
+alerts/
+logs/
+# big or rebuildable
+dataset/
+.venv/
+__pycache__/
+*.pkl
+state/
+reports/
+uploads/
+.streamlit/secrets.toml
+demo/__pycache__/
+# not ours to publish, or private
+23cse3001 7th drc.pptx
+Goa_Buildathon_Full_Project_Plan.pdf
+laptop_kit.zip
+LAPTOP_TEST_REPORT.md
+attack_lab/pcaps/live_lab.pcap
+submission/assets/nitgoa_logo.png
+submission/assets/dashboard_hospital.png
+# run logs show local folder paths
+*.log

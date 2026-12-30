@@ -1,0 +1,107 @@
+{
+  "trained": "2026-12-22",
+  "dataset": "CSE-CIC-IDS2018",
+  "features": [
+    "Protocol",
+    "Flow Duration",
+    "Tot Fwd Pkts",
+    "Tot Bwd Pkts",
+    "TotLen Fwd Pkts",
+    "TotLen Bwd Pkts",
+    "Fwd Pkt Len Max",
+    "Fwd Pkt Len Min",
+    "Fwd Pkt Len Mean",
+    "Fwd Pkt Len Std",
+    "Bwd Pkt Len Max",
+    "Bwd Pkt Len Min",
+    "Bwd Pkt Len Mean",
+    "Bwd Pkt Len Std",
+    "Flow Byts/s",
+    "Flow Pkts/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Flow IAT Max",
+    "Flow IAT Min",
+    "Fwd IAT Tot",
+    "Fwd IAT Mean",
+    "Fwd IAT Std",
+    "Fwd IAT Max",
+    "Fwd IAT Min",
+    "Bwd IAT Tot",
+    "Bwd IAT Mean",
+    "Bwd IAT Std",
+    "Bwd IAT Max",
+    "Bwd IAT Min",
+    "Fwd Header Len",
+    "Bwd Header Len",
+    "Fwd Pkts/s",
+    "Bwd Pkts/s",
+    "Pkt Len Min",
+    "Pkt Len Max",
+    "Pkt Len Mean",
+    "Pkt Len Std",
+    "Pkt Len Var",
+    "URG Flag Cnt",
+    "Down/Up Ratio",
+    "Fwd Act Data Pkts"
+  ],
+  "classes": [
+    "Botnet",
+    "Brute force",
+    "DDoS",
+    "DoS",
+    "Infiltration",
+    "Normal",
+    "Web attack"
+  ],
+  "threshold": 0.9,
+  "test": {
+    "flows": 1984405,
+    "macro_f1": 0.7562899347707894,
+    "false_alarm_rate": 0.004293897842418016,
+    "per_class": {
+      "Botnet": {
+        "precision": 0.9932194008164394,
+        "recall": 0.9970480986282341,
+        "f1-score": 0.9951300670698948,
+        "support": 28795.0
+      },
+      "Brute force": {
+        "precision": 0.9985664985399522,
+        "recall": 0.9993623804463337,
+        "f1-score": 0.9989642809719824,
+        "support": 18820.0
+      },
+      "DDoS": {
+        "precision": 0.9670155146668017,
+        "recall": 0.9854088488271628,
+        "f1-score": 0.9761255420932624,
+        "support": 155094.0
+      },
+      "DoS": {
+        "precision": 0.9872008062484253,
+        "recall": 0.9987255301794453,
+        "f1-score": 0.9929297280859583,
+        "support": 39232.0
+      },
+      "Infiltration": {
+        "precision": 0.5610972568578554,
+        "recall": 0.06354137249364586,
+        "f1-score": 0.1141552511415525,
+        "support": 21246.0
+      },
+      "Normal": {
+        "precision": 0.9874669169825868,
+        "recall": 0.9957061021575819,
+        "f1-score": 0.9915693945297696,
+        "support": 1721047.0
+      },
+      "Web attack": {
+        "precision": 0.12981199641897942,
+        "recall": 0.847953216374269,
+        "f1-score": 0.2251552795031056,
+        "support": 171.0
+      }
+    }
+  }
+}
