@@ -1,7 +1,5 @@
 # NetraShin: See the attack. Understand it. Act safely.
 
-Live demo: https://netrashin.streamlit.app
-
 By Team AstraKage. An AI security guard for hospitals, banks and government offices.
 
 Goa Buildathon '27, Open Innovation track. A working prototype.
