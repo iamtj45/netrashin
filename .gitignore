@@ -32,3 +32,6 @@ Pasted image*.png
 # the submitted slides are sent on the Buildathon site, not kept here
 submission/*.pptx
 submission/*.pdf
+
+# Slide builder stays on this machine only
+submission/build_deck.py
